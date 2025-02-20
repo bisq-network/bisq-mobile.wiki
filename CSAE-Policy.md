@@ -1,6 +1,6 @@
 # Content Safety and CSAE Policy  
 
-At **[YourAppName]**, we strongly believe in **user freedom and open interactions**. However, to comply with legal and platform requirements, we have a **zero-tolerance policy** against **Child Sexual Abuse and Exploitation (CSAE)**.  
+At **Bisq**, we strongly believe in **user freedom and open interactions**. However, to comply with legal and platform requirements, we have a **zero-tolerance policy** against **Child Sexual Abuse and Exploitation (CSAE)**.  
 
 ## 🚨 Our Approach  
 
