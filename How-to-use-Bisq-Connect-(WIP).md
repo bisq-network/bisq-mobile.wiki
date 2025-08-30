@@ -17,18 +17,38 @@ Before starting, ensure you have:
 - [Git](https://git-scm.com/downloads) installed
 - [Java 22+](https://adoptium.net/) installed
 
-### Step 1: Download and Build Bisq2
+### Step 1: Download and Build Bisq2 mobile branch from latest stable release
 
 ```sh
 # Clone the Bisq2 repository
 $ git clone https://github.com/bisq-network/bisq2
 $ cd bisq2
+# Latest Bisq2 Stable release at the time of writing: 2.1.7
+$ git checkout for-mobile-based-on-2.1.7
 
 # Build the project & http-api-app
 $ ./gradlew clean build apps:http-api-app:clean apps:http-api-app:installDist
 ```
 
 ### Step 2: Run the HTTP API for WebSocket Connectivity
+
+Configure your LAN node to accept non localhost connections:
+
+```
++++ b/apps/http-api-app/src/main/resources/http_api_app.conf
+@@ -29,10 +29,10 @@ application {
+         includeRestApi = true
+         server = {
+             protocol = "http://"
+-            host = "localhost"
++            host = "0.0.0.0"
+             port = 8090
+         }
+-        localhostOnly = true    // Accessible only via localhost
++        localhostOnly = false    // Accessible only via localhost
+```
+
+then:
 
 ```sh
 # Run the API server on port 8090 (or change the port if needed)
