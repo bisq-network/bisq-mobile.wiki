@@ -32,7 +32,7 @@ $ ./gradlew clean build apps:http-api-app:clean apps:http-api-app:installDist
 
 ### Step 2: Run the HTTP API for WebSocket Connectivity
 
-Configure your LAN node to accept non localhost connections:
+Configure your LAN node websocket config to accept non localhost connections on default port 8090:
 
 ```
 +++ b/apps/http-api-app/src/main/resources/http_api_app.conf
