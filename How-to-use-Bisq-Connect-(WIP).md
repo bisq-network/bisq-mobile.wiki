@@ -1,133 +1,280 @@
-# Setting Up a Trusted Node for Bisq Mobile
-
-## Overview
-
-This guide provides step-by-step instructions on how to set up a `trusted node` for Bisq Mobile, allowing the app to connect to the `http-api` service from Bisq2. 
-Users must host this `trusted node` service within their LAN, though port-forwarding is optional for external access and won't be covered in this document.
 
 ---
 
-## 1. Setting Up the Trusted Node
+# Welcome to the Bisq Connect Guide
 
-### Prerequisites
+**Bisq Connect** is a mobile app (Android & iOS) that lets you trade Bitcoin on the Bisq network from your phone. To use it, you need to connect to a **Trusted Node** - a small server that bridges your mobile app to the Bisq network.
 
-Before starting, ensure you have:
+You might want to use bisq connect because:
 
-- A Linux/macOS machine (Windows users may need WSL)
-- [Git](https://git-scm.com/downloads) installed
-- [Java 22+](https://adoptium.net/) installed
+1. **Cross‑platform**: works on both iOS and Android (Bisq Easy is Android‑only).
+1. **Lower device requirements**: Connect targets older devices (e.g., Android 7.0 / SDK 24+) vs Bisq Easy’s higher baseline (e.g., SDK 31+).
+1. **Privacy and control**: you connect to your own trusted Bisq2 node; keys, wallet, and reputation stay on your node, not on the phone.
+1. **Even Safer on mobile**: your profile backup is already on a computer that is not your phone.
+1. **Lighter and faster**: the node does the heavy work; the app is a thin client with lower CPU, battery, and data usage.
+1. **Tor by default**: end‑to‑end over Tor to your node; remote access without exposing ports.
+1. **Remote control**: you could setup your trusted node to use your same desktop profile, effectively being a remote profile control.
 
-### Step 1: Download and Build Bisq2 mobile branch from latest stable release
+---
 
-```sh
-# Clone the Bisq2 repository
-$ git clone https://github.com/bisq-network/bisq2
-$ cd bisq2
-# Latest Bisq2 Stable release at the time of writing: 2.1.7
-$ git checkout for-mobile-based-on-2.1.7
+## 🎯 **Two Ways to Get Started**
 
-# Build the project & http-api-app
-$ ./gradlew clean build apps:http-api-app:clean apps:http-api-app:installDist
+### **Option 1: Use Someone Else's Trusted Node** (Easiest)
+
+If you know someone that you `trust` (a family member or close friend) already running a Bisq Trusted Node, ask them to setup a blank profile for you and share:
+
+- The new instance **Tor onion address** (looks like: `abc123xyz.onion:PORT`)
+- The **password** (if they set one - highly recommended)
+
+Then skip to [**Connect Your Mobile App**](#-connect-your-mobile-app) below.
+
+---
+
+### **Option 2: Run Your Own Trusted Node** (Recommended)
+
+Running your own node gives you full privacy and control. It's easier than you think!
+
+---
+
+## 🖥️ **Set Up Your Own Trusted Node**
+
+### **What You Need**
+
+- A computer or server (Linux, macOS, or Windows)
+- **Java 22** installed ([Download here](https://adoptium.net/))
+- 10 minutes of your time
+
+### **Step 1: Download the Trusted Node Package**
+
+Download the latest release from the Bisq2 repository:
+
+👉 **[Download Bisq Trusted Node](https://github.com/bisq-network/bisq2/releases)** // TODO - update to compressed release bundle
+
+Look for the file named:
+- `bisq-trusted-node-X.X.X.zip` (Windows)
+- `bisq-trusted-node-X.X.X.tar.gz` (Linux/macOS)
+
+Extract it to a folder on your computer.
+
+---
+
+### **Step 2: Configure Your Node**
+
+Open the folder you've just extracted and open the `trusted-node.properties` file in a text editor and change these settings:
+
+```properties
+# Give your node a unique name
+appName=bisq2_http_prod
+
+# Set a strong password (HIGHLY RECOMMEDNDED IF YOU ARE USING OUTSIDE YOUR LAN!)
+password=YOUR_STRONG_PASSWORD_HERE
+
+# Port for connections (default is fine)
+port=8090
+
+# Keep this as false
+devMode=false
+
+# Enable both Tor (remote) and LAN (local) access
+transportTypes=TOR,CLEAR
 ```
 
-### Step 2: Run the HTTP API for WebSocket Connectivity
+**Important:**
+- **Change the password!** Don't leave it as the default. If you don't want to use Auth, simply remove the default password leaving `password=`
+- **IMPORTANT** If you're running multiple instances for different users you want to serve, give each one a different `appName` and `port`.
 
-Configure your LAN node websocket config to accept non localhost connections on default port 8090:
+---
 
-```
-+++ b/apps/http-api-app/src/main/resources/http_api_app.conf
-@@ -29,10 +29,10 @@ application {
-         includeRestApi = true
-         server = {
-             protocol = "http://"
--            host = "localhost"
-+            host = "0.0.0.0"
-             port = 8090
-         }
--        localhostOnly = true    // Accessible only via localhost
-+        localhostOnly = false    // Accessible only via localhost
+### **Step 3: Start Your Trusted Node**
+
+**Linux/macOS:**
+```bash
+./run-trusted-node.sh
 ```
 
-then:
-
-```sh
-# Run the API server on port 8090 (or change the port if needed)
-echo "Running HTTP API for WS connectivity on localhost:8090"
-echo "Running in prod mode"
-JAVA_OPTS="-Dapplication.appName=bisq2_http1 \
-    -Dapplication.devMode=false \
-    -Dapplication.network.supportedTransportTypes.1=TOR \
-    -Dapplication.network.supportedTransportTypes.2=CLEAR" \
-    apps/http-api-app/build/install/http-api-app/bin/http-api-app
+**Windows:**
+```cmd
+run-trusted-node.bat
 ```
 
-### Step 3: Configure Network Access
+**What happens next:**
+1. The node starts up
+2. Tor bootstraps (takes 2-5 minutes the first time)
+3. Your Tor onion address is generated
+4. WebSocket server starts on port 8090
 
-- Ensure your Bisq2 HTTP API node is running on the same LAN as your mobile device.
-- If you need remote access, configure **port forwarding** (at your own risk) on your router.
-- If using a **VPN**, allow access to local services.
-
----
-
-## 2. Connecting Bisq Mobile to the Trusted Node
-
-### Step 1: Install Bisq Connect
-
-- **Android:** Download from [Google Play Store](https://play.google.com/store/apps/details?id=TODO)
-- **iOS:** Download from [Apple App Store](https://apps.apple.com/app/bisq-connect/idTODO)
-
-### Step 2: Configure the WebSocket Connection
-
-1. Open **Bisq Connect** on your mobile device.
-2. The app detects when there is no connectivity and you will be prompted with the "setup trusted node" settings screen
-3. Enter the WebSocket URL in the format:
-   ```
-   ws://[LAN_IP]:[PORT]
-   ```
-   Example:
-   ```
-   ws://10.0.0.1:8090
-   ```
-4. Save the configuration and tap on "test" to connect.
-
-### Step 3: Verify Connectivity
-
-- If the connection is successful, you will see a confirmation message.
-- If unsuccessful:
-  - Ensure your mobile device and Bisq2 node are on the same network.
-  - Check firewall settings on your Bisq2 host.
-  - if your trusted node is under a VPN, make sure local services access is enabled
-  - Restart the `http-api-app` service.
+**Keep this terminal window open** - your node needs to stay running for your mobile app to connect.
 
 ---
 
-## Recommendations
+### **Step 4: Find Your Connection Details**
 
-- **Use a VPN** (if applicable) but ensure it allows access to local network services.
-- **Check LAN Access**: Your mobile device and Bisq2 node must be on the same network.
-- **Security Considerations**: If enabling port forwarding, be aware of security risks and consider using a firewall to limit external access.
+#### **For Remote Access (Tor - Recommended)**
+
+Your Tor onion address is saved in a file. Find it here:
+
+**Linux:**
+```bash
+cat ~/.local/share/bisq2_http_prod/webSocketServer_onionAddress.txt
+```
+
+**macOS:**
+```bash
+cat ~/Library/Application\ Support/bisq2_http_prod/webSocketServer_onionAddress.txt
+```
+
+**Windows:**
+```cmd
+type %USERPROFILE%\.local\share\bisq2_http_prod\webSocketServer_onionAddress.txt
+```
+
+Example output: `abc123xyz456.onion:8090`
+
+#### **For Local Network Access (LAN - Faster but only works at home)**
+
+Find your computer's local IP address:
+
+**Linux:**
+```bash
+hostname -I | awk '{print $1}'
+```
+
+**macOS:**
+```bash
+ipconfig getifaddr en0
+```
+
+**Windows:**
+```cmd
+ipconfig
+```
+(Look for "IPv4 Address" under your active network adapter)
+
+Example: `192.168.1.100`
 
 ---
 
-## Troubleshooting
+## 📱 **Connect Your Mobile App**
 
-### Issue: Cannot Connect to Trusted Node
+### **Step 1: Install Bisq Connect**
 
-✅ Ensure:
+- **Android:** [Google Play Store](https://play.google.com/store/apps/details?id=network.bisq.mobile)
+- **iOS:** [Apple App Store](https://apps.apple.com/app/bisq-connect)
 
-- The WebSocket URL is correct.
-- The Bisq2 HTTP API is running and reachable.
-- The mobile device is on the same LAN as the node.
+### **Step 2: Configure Connection**
 
-### Issue: Connection Drops Frequently
+1. Open **Bisq Connect** on your phone
+2. When prompted, tap **"Setup Trusted Node"**
+3. Enter your connection URL:
 
-🔍 Possible Fixes:
+   **For Tor (works anywhere):**
+   ```
+   ws://abc123xyz456.onion:8090
+   ```
 
-- Restart the `http-api-app` service.
-- Check network stability.
-- Use a **static local IP** for the Bisq2 node to avoid IP changes.
+   **For LAN (only works on same WiFi):**
+   ```
+   ws://192.168.1.100:8090
+   ```
+
+4. Tap **"Advanced Options"** and enter your password
+5. Tap **"Test & Save"**
+
+### **Step 3: Start Trading!**
+
+If the connection succeeds, you're ready to trade Bitcoin on Bisq! 🎉
 
 ---
 
-Now you're ready to use **Bisq Connect** with your trusted node! 🚀
+## 🔧 **Troubleshooting**
 
+### **"Cannot connect to trusted node"**
+
+✅ **Check these:**
+- Is your trusted node still running? (Check the terminal window)
+- Are you using the correct URL and password?
+- For LAN connections: Is your phone on the same WiFi network?
+- For Tor connections: Did you wait for Tor to fully bootstrap? (Check the node's terminal output)
+
+### **"Connection keeps dropping"**
+
+✅ **Try this:**
+- Restart your trusted node
+- Check your internet connection
+- If using LAN: Make sure your computer has a static local IP (or use Tor instead)
+
+### **"Tor bootstrap timeout"**
+
+✅ **This means:**
+- Tor is taking longer than usual to connect
+- Wait a few more minutes and try again
+- Check your internet connection
+- Make sure port 9050/9051 isn't blocked by your firewall
+
+### **"Port 8090 already in use"**
+
+✅ **Solution:**
+- Another program is using port 8090
+- Edit `trusted-node.properties` and change `port=8090` to `port=8091` (or any other number)
+- Restart your trusted node
+- Update your mobile app connection URL with the new port
+
+---
+
+## 🔒 **Security & Privacy**
+
+### **Is this safe?**
+
+- ✅ **Tor connections** are fully encrypted and anonymous
+- ✅ **LAN connections** are only accessible on your home network
+- ✅ **Password protection** prevents unauthorized access
+- ✅ **Your keys stay on your phone** - the trusted node never has access to your Bitcoin
+
+### **Should I use Tor or LAN?**
+
+| Connection Type | Speed | Privacy | Works From Anywhere |
+|----------------|-------|---------|---------------------|
+| **Tor** | Slower | Maximum | ✅ Yes |
+| **LAN** | Faster | Good | ❌ Only at home |
+
+**Recommendation:** Use **both** (the default `transportTypes=TOR,CLEAR` setting). Your app will use LAN when you're home (faster) and automatically switch to Tor when you're away.
+
+---
+
+## 💡 **Advanced: Running Multiple Nodes**
+
+Want to run nodes for multiple users? Easy!
+
+1. Copy `trusted-node.properties` to `alice.properties` and `bob.properties`
+2. Edit each file with different settings:
+   ```properties
+   # alice.properties
+   appName=bisq2_alice
+   password=AlicePassword123
+   port=8090
+   
+   # bob.properties
+   appName=bisq2_bob
+   password=BobPassword456
+   port=8091
+   ```
+
+3. Run each node in a separate terminal:
+   ```bash
+   PROPERTIES_FILE=alice.properties ./run-trusted-node.sh
+   PROPERTIES_FILE=bob.properties ./run-trusted-node.sh
+   ```
+
+Each node will have its own data directory and Tor onion address.
+
+---
+
+## 📞 **Need Help?**
+
+- **GitHub Issues:** [bisq-network/bisq-mobile](https://github.com/bisq-network/bisq-mobile/issues)
+- **Matrix Chat:** [#bisq:bitcoin.kyoto](https://matrix.to/#/#bisq:bitcoin.kyoto)
+- **Forum:** [bisq.community](https://bisq.community/)
+
+---
+
+**Thanks for being part of Bisq! 🚀**
