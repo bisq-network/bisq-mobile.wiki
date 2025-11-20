@@ -66,7 +66,7 @@ Open the folder you've just extracted and open the `trusted-node.properties` fil
 # Give your node a unique name
 appName=bisq2_http_prod
 
-# Set a strong password (HIGHLY RECOMMEDNDED IF YOU ARE USING OUTSIDE YOUR LAN!)
+# Set a strong password (HIGHLY RECOMMENDED IF YOU ARE USING OUTSIDE YOUR LAN!)
 password=YOUR_STRONG_PASSWORD_HERE
 
 # Port for connections (default is fine)
@@ -158,8 +158,8 @@ Example: `192.168.1.100`
 
 ### **Step 1: Install Bisq Connect**
 
-- **Android:** [Google Play Store](https://play.google.com/store/apps/details?id=network.bisq.mobile)
-- **iOS:** [Apple App Store](https://apps.apple.com/app/bisq-connect)
+- **Android:** [Google Play Store](https://play.google.com/store/apps/details?id=network.bisq.mobile.client) or check our latest [apk release](https://github.com/bisq-network/bisq-mobile/releases)
+- **iOS:** check our latest Bisq Connect [release](https://github.com/bisq-network/bisq-mobile/releases)
 
 ### **Step 2: Configure Connection**
 
