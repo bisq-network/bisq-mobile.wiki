@@ -154,6 +154,15 @@ Example: `192.168.1.100`
 
 ---
 
+### **Step 5: Configure as a Boot Service (optional but recommended)**
+
+To ensure your Bisq Trusted Node starts automatically when your computer boots:
+
+ - `MacOS & Linux` -> one option is `systemctrl` (smd)
+ - `Windows` -> for example `Task Scheduler`
+
+---
+
 ## 📱 **Connect Your Mobile App**
 
 ### **Step 1: Install Bisq Connect**
@@ -236,8 +245,6 @@ If the connection succeeds, you're ready to trade Bitcoin on Bisq! 🎉
 |----------------|-------|---------|---------------------|
 | **Tor** | Slower | Maximum | ✅ Yes |
 | **LAN** | Faster | Good | ❌ Only at home |
-
-**Recommendation:** Use **both** (the default `transportTypes=TOR,CLEAR` setting). Your app will use LAN when you're home (faster) and automatically switch to Tor when you're away.
 
 ---
 
