@@ -1,7 +1,7 @@
 
 ---
 
-# Welcome to the Bisq Connect Guide
+# [WIP] Welcome to the Bisq Connect Guide
 
 **Bisq Connect** is a mobile app (Android & iOS) that lets you trade Bitcoin on the Bisq network from your phone. To use it, you need to connect to a **Trusted Node** - a small server that bridges your mobile app to the Bisq network.
 
