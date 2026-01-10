@@ -41,7 +41,7 @@ Running your own node gives you full privacy and control. It's easier than you t
 ### **What You Need**
 
 - A computer or server (Linux, macOS, or Windows)
-- **Java 22** installed ([Download here](https://adoptium.net/))
+- **Java 22** installed ([Download here](https://www.azul.com/downloads/?version=java-22&show-old-builds=true#zulu))
 - 10 minutes of your time
 
 ### **Step 1: Download the Trusted Node Package**
