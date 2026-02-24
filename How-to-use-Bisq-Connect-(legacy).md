@@ -1,16 +1,13 @@
-
 ---
 
-# Welcome to the Bisq Connect Guide (0.1.x)
-
----
-
-**This guide is for Bisq Connect v0.1.x and is no longer maintained.**
+**WARNING: This guide is for Bisq Connect v0.1.x and is no longer maintained.**
 > The v0.1.x trusted node package and password-based authentication have been replaced by QR code pairing in v0.2.0+.
 >
 > **For the current guide, see: [How to use Bisq Connect](https://github.com/bisq-network/bisq-mobile/wiki/How-to-use-Bisq-Connect)**
 
 ---
+
+# Welcome to the Bisq Connect Guide (0.1.x)
 
 **Bisq Connect** is a mobile app (Android & iOS) that lets you trade Bitcoin on the Bisq network from your phone. To use it, you need to connect to a **Trusted Node** - a small server that bridges your mobile app to the Bisq network.
 
