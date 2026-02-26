@@ -1,4 +1,4 @@
-# How to Set Up a Headless Bisq2 Trusted Node
+# Bisq2 Trusted Node
 
 This guide walks you through setting up a headless Bisq2 Trusted Node — a background process (no Desktop UI) that your Bisq Connect mobile app connects to for trading on the Bisq Easy network. This is ideal for always-on servers, home setups, or running dedicated nodes for different users.
 
