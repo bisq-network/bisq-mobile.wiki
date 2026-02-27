@@ -20,7 +20,7 @@ If you used Bisq Connect v0.1.x, here's what changed:
 
 | | v0.1.x | v0.2.x |
 |---|---|---|
-| **Pairing method** | Manual URL + password | QR code scan or pairing token |
+| **Pairing method** | Manual URL + password | Pairing token and Bisq2 Desktop QR Code scan (available next `2.1.20` release) |
 | **Authentication** | Password-based | Session tokens (client ID + session ID) |
 | **LAN security** | None (plaintext) | TLS with certificate pinning (optional) |
 | **Tor security** | Basic onion service | Optional Tor v3 client auth |
