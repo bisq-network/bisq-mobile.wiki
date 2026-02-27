@@ -46,10 +46,17 @@ Running your own node gives you full privacy and control. Your keys, and reputat
 
 This is the easiest way to connect to your own node. If you already use Bisq2 Desktop on your computer:
 
-1. Open **Bisq2 Desktop** on your computer
-2. Navigate to **Settings > Mobile Pairing** (or equivalent)
-3. A **pairing QR code** is displayed on screen
-4. Scan it with Bisq Connect on your phone (see [Pair Your Mobile Device](#pair-your-mobile-device) below)
+<br/>
+<p align="center">
+<img alt="Setup Bisq2 Desktop for Bisq Connect" style="align: center;" src="https://github.com/bisq-network/bisq-mobile/blob/main/docs/connect/bisq2_connect_setup.png" width="200" />
+<p/>
+<br/>
+
+1. Open **Bisq2 Desktop** on your computer (make sure you have the same version installed required for the Bisq Connect version used)
+2. Navigate to **Settings > Bisq Connect**
+3. If this is your first time, you need to enable the websocket API and restart. Select the setup you want to use (CLEARNET LAN or Tor). Bisq Desktop is configured to select the best configuration from a security&privacy standpoint in each case.
+4. Scroll to the bottom of this settings page -> A **pairing QR code** is displayed on screen.
+5. Scan it with Bisq Connect on your phone (see [Pair Your Mobile Device](#pair-your-mobile-device) below)
 
 No terminal commands, no config files — Bisq2 Desktop handles the trusted node setup for you.
 
@@ -97,12 +104,16 @@ Regardless of which option you chose above, the pairing steps on your phone are 
 ### Step 2: Scan the QR Code or Enter the Pairing Token
 
 1. Open **Bisq Connect** on your phone
-2. When prompted, tap **"Setup Trusted Node"**
+2. On a first run, the app will show you the Trusted Node Pairing Screen.
 3. Either:
    - Tap **"Scan QR Code"** and point your camera at the QR code, or
    - Tap the text field and paste the **pairing token** (Base64 string)
 
-[Screenshot: Bisq Connect QR scan screen]
+<br/>
+<p align="center">
+<img alt="Screenshot: Bisq Connect QR scan screen" style="align: center;" src="https://github.com/bisq-network/bisq-mobile/blob/main/apps/clientApp/src/main/play/listings/en-US/images/phoneScreenshots/screenshot8.png" width="200" />
+<p/>
+<br/>
 
 **What happens behind the scenes:**
 1. The app decodes the QR code / token and extracts the connection URL and security credentials
@@ -112,13 +123,22 @@ Regardless of which option you chose above, the pairing steps on your phone are 
 5. A WebSocket connection is established
 6. Your Bisq2 profiles and reputation are automatically synced to the mobile app
 
-[Screenshot: Bisq Connect successful connection screen]
+<br/>
+<p align="center">
+<img alt="Screenshot: Bisq Connect successful connection screen" src="https://github.com/bisq-network/bisq-mobile/blob/main/apps/clientApp/src/main/play/listings/en-US/images/phoneScreenshots/screenshot2.png" width="200" />
+</p>
+<br/>
 
 ### Step 3: Start Trading!
 
+<br/>
+<p align="center">
+<img alt="Screenshot: Bisq Connect main screen after successful pairing" src="https://github.com/bisq-network/bisq-mobile/blob/main/apps/clientApp/src/main/play/listings/en-US/images/phoneScreenshots/screenshot3.png" width="200" />
+</p>
+<br/>
+
 If the connection succeeds, you're ready to trade Bitcoin on the Bisq Easy network from your phone. Your profiles, reputation, and payment accounts from the trusted node are available on mobile automatically.
 
-[Screenshot: Bisq Connect main screen after successful pairing]
 
 ---
 
