@@ -42,7 +42,7 @@ Running your own node gives you full privacy and control. Your keys, and reputat
 
 #### A) Pair with Bisq2 Desktop
 
-> **Important:** Desktop-to-mobile pairing is currently being finalized and will be fully available in the next Bisq2 Desktop + Bisq Connect releases. The instructions below describe the intended flow — check our [release notes](https://github.com/bisq-network/bisq-mobile/releases) for availability.
+> **Important:** Desktop-to-mobile pairing is currently being finalised and will be fully available in the next Bisq2 Desktop release. Current version `2.1.19` was scheduled to go out before we could finish mobile Connect release. The instructions below describe the intended flow — check our Bisq2 [release notes](https://github.com/bisq-network/bisq2/releases) for news on next version `2.1.20` which will include the necessary changes for Desktop Pairing to work.
 
 This is the easiest way to connect to your own node. If you already use Bisq2 Desktop on your computer:
 
