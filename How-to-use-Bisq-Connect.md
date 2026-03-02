@@ -48,7 +48,7 @@ This is the easiest way to connect to your own node. If you already use Bisq2 De
 
 <br/>
 <p align="center">
-<img alt="Setup Bisq2 Desktop for Bisq Connect" style="align: center;" src="https://github.com/bisq-network/bisq-mobile/blob/main/docs/connect/bisq2_connect_setup.png" width="500" />
+<img alt="Setup Bisq2 Desktop for Bisq Connect" style="align: center;" src="https://github.com/bisq-network/bisq-mobile/blob/main/docs/connect/bisq2_connect_setup.png" width="1024" />
 <p/>
 <br/>
 
