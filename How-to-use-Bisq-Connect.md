@@ -70,7 +70,7 @@ For power users and always-on setups (e.g., a home server or VPS), you can run t
 
 **This requires building from source, configuring connection modes (Clearnet/Tor, TLS, sessions), and managing the node via the terminal.**
 
-> See the full setup guide: **[How to Set Up a Headless Bisq2 Trusted Node](https://github.com/bisq-network/bisq-mobile/wiki/How-to-Set-Up-a-Headless-Bisq2-Trusted-Node)**
+> See the full setup guide: **[How to Set Up a Headless Bisq2 Trusted Node](https://github.com/bisq-network/bisq-mobile/wiki/How-to-setup-a-headless-node-for-Bisq-Connect-apps)**
 
 ---
 
