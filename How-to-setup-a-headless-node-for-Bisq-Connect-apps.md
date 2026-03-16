@@ -13,11 +13,11 @@ This guide walks you through setting up a headless Bisq2 Trusted Node — a back
 - **Git** installed
 - Familiarity with the terminal / command line
 
-> **Note:** Currently, the trusted node (HTTP API app) is distributed as part of the Bisq2 source code and must be built from source. A standalone package is not yet available.
+> **Note:** Currently, the trusted node (API app) is distributed as part of the Bisq2 source code and must be built from source. A standalone package is not yet available.
 
 ---
 
-## Step 1: Clone and Build Bisq2 HTTP-API module
+## Step 1: Clone and Build Bisq2 API module
 
 ### Clone and setup
 
@@ -30,19 +30,37 @@ git submodule update
 
 ### Build
 
-Each Bisq Connect release is prepared to work against a specific version of Bisq2. 
+Each Bisq Connect release is prepared to work against a specific version of Bisq2. Before building, you need to switch to the branch prepared for Bisq Connect.
 
-Before building you need to switch to the branch prepared for connect. That branch is always `for-mobile-based-on-VERSION`. For example, at the time of writing `VERSION=2.1.8` ; then the branch is `for-mobile-based-on-2.1.8`
+#### Recommended: Bisq2 v2.1.10 (use `api-app`)
 
+Bisq Connect 0.2.2 is optimized for Bisq2 v2.1.10. This version uses the newer `api-app` module (which replaces the older `http-api-app`).
+
+```bash
+git checkout for-mobile-based-on-2.1.10
+./gradlew apps:api-app:clean apps:api-app:installDist
 ```
+
+The build output will be at:
+```
+apps/api-app/build/install/api-app/
+```
+
+#### Alternative: Bisq2 v2.1.8 (use `http-api-app`)
+
+Bisq Connect is also compatible with Bisq2 v2.1.8, however some bugs that have been fixed in v2.1.10 will still be present. If you prefer to use v2.1.8, note that the module is called `http-api-app` (the older name):
+
+```bash
 git checkout for-mobile-based-on-2.1.8
 ./gradlew apps:http-api-app:clean apps:http-api-app:installDist
 ```
 
-This compiles the HTTP API app. The build output will be at:
+The build output will be at:
 ```
 apps/http-api-app/build/install/http-api-app/
 ```
+
+> **Note:** If using v2.1.8, replace all references to `api-app` in the rest of this guide with `http-api-app`.
 
 ---
 
@@ -92,8 +110,10 @@ Before configuring, decide how your mobile device will connect. There are severa
 
 The configuration file is located at:
 ```
-bisq2/apps/http-api-app/src/main/resources/http_api_app.conf
+bisq2/apps/api-app/src/main/resources/api_app.conf
 ```
+
+> **v2.1.8 users:** The config file is at `bisq2/apps/http-api-app/src/main/resources/http_api_app.conf` instead.
 
 Edit the `websocket` section based on your chosen mode. Below are the three main profiles:
 
@@ -216,7 +236,7 @@ The node will automatically:
 JAVA_OPTS="-Dapplication.appName=bisq2_http_prod \
     -Dapplication.devMode=false \
     -Dapplication.network.supportedTransportTypes.0=TOR" \
-    apps/http-api-app/build/install/http-api-app/bin/http-api-app
+    apps/api-app/build/install/api-app/bin/api-app
 ```
 
 For LAN-only (no Tor):
@@ -224,8 +244,10 @@ For LAN-only (no Tor):
 JAVA_OPTS="-Dapplication.appName=bisq2_http_prod \
     -Dapplication.devMode=false \
     -Dapplication.network.supportedTransportTypes.0=CLEAR" \
-    apps/http-api-app/build/install/http-api-app/bin/http-api-app
+    apps/api-app/build/install/api-app/bin/api-app
 ```
+
+> **v2.1.8 users:** Replace `api-app` with `http-api-app` in the paths above (e.g. `apps/http-api-app/build/install/http-api-app/bin/http-api-app`).
 
 **What happens next:**
 1. The node starts up and joins the Bisq Easy p2p network
@@ -279,7 +301,7 @@ This file contains a Base64-encoded string. You can:
 ### "Port 8090 already in use"
 
 - Another program is using port 8090
-- Edit `http_api_app.conf` and change `port = 8090` to another port (e.g. `8091`)
+- Edit `api_app.conf` (or `http_api_app.conf` for v2.1.8) and change `port = 8090` to another port (e.g. `8091`)
 - Rebuild and restart your trusted node
 - Generate a new QR code (the port is embedded in it)
 
@@ -315,14 +337,14 @@ Each instance gets its own data directory automatically based on `appName`:
 JAVA_OPTS="-Dapplication.appName=bisq2_alice \
     -Dapplication.devMode=false \
     -Dapplication.network.supportedTransportTypes.0=TOR" \
-    apps/http-api-app/build/install/http-api-app/bin/http-api-app
+    apps/api-app/build/install/api-app/bin/api-app
 
 # Terminal 2 — Bob's node
 JAVA_OPTS="-Dapplication.appName=bisq2_bob \
     -Dapplication.devMode=false \
     -Dapplication.websocket.server.port=8091 \
     -Dapplication.network.supportedTransportTypes.0=TOR" \
-    apps/http-api-app/build/install/http-api-app/bin/http-api-app
+    apps/api-app/build/install/api-app/bin/api-app
 ```
 
 Each node will:
@@ -344,3 +366,4 @@ To ensure your Bisq Trusted Node starts automatically when your computer boots:
 - **Linux**: Use `systemd` (systemctl)
 - **macOS**: Use a `launchd` plist
 - **Windows**: Use Task Scheduler
+
