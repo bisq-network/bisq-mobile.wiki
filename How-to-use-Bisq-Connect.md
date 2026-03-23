@@ -53,18 +53,16 @@ This is the easiest way to connect to your own node. If you already use Bisq2 De
 
 1. Open **Bisq2 Desktop** on your computer (make sure you have the same version installed required for the Bisq Connect version used)
 2. Navigate to **Settings > Bisq Connect**
-3. If this is your first time, you need to enable the websocket API and restart. Select the setup you want to use (CLEARNET LAN or Tor). Bisq Desktop is configured to select the best configuration from a security&privacy standpoint in each case.
-4. Scroll to the bottom of this settings page -> A **pairing QR code** is displayed on screen.
+3. If this is your first time, you need to enable the websocket API and restart. Select the setup you want to use (Clearnet-LAN or Tor).
+4. Scroll down to see the **pairing QR code** displayed on the screen.
 5. Scan it with Bisq Connect on your phone (see [Pair Your Mobile Device](#pair-your-mobile-device) below)
-
-No terminal commands, no config files — Bisq2 Desktop handles the trusted node setup for you.
 
 #### B) Run Your Own Headless Trusted Node
 
 For power users and always-on setups (e.g., a home server or VPS), you can run the Bisq2 HTTP API app as a headless trusted node. This gives you a dedicated node without the Desktop UI, ideal for:
 
 - Servers or Raspberry Pi-style devices
-- Always-on setups that survive reboots
+- Always-on setup
 - Running separate node instances for different users
 
 **This requires building from source, configuring connection modes (Clearnet/Tor, TLS, sessions), and managing the node via the terminal.**
@@ -73,19 +71,19 @@ For power users and always-on setups (e.g., a home server or VPS), you can run t
 
 ---
 
-### Option 2: Connect to Someone You Trust's Node
+### Option 2: Connect to a Trusted Node 
 
-If you know someone you **trust** (a family member, close friend, or community member) who is already running a Bisq2 Trusted Node, they can share their pairing credentials with you. There are two ways to receive them:
+If a trusted Bisq2 user—such as a friend or family member—offers to run a dedicated node for you, they can share their pairing credentials. You can receive them in two ways:
 
 #### Scan a QR Code (in person)
 
-The node operator shows you the pairing QR code on their screen (from Bisq2 Desktop or generated from the headless node). You scan it with Bisq Connect. This is the most secure method since the QR code never leaves the operator's screen.
+The node operator shows you the pairing QR code on their screen. You scan it with Bisq Connect. This is the most secure method since the QR code never leaves the operator's screen. 
 
 #### Receive a Pairing Token (remotely)
 
 The node operator can send you the pairing token as text (the Base64 string from the `pairing_qr_code.txt` file). You paste it directly into Bisq Connect when prompted. Use a **secure, end-to-end encrypted channel** (e.g., Signal, encrypted email) to share the token — it contains connection secrets.
 
-> **Important — Access scope:** Once your device is paired, it has control over all profiles on that node instance **except the first profile** (which cannot be deleted). If someone wants to serve multiple friends/family members, the recommended approach is to run **separate node instances** on different ports with different data folders. See the [Running Multiple Nodes](https://github.com/bisq-network/bisq-mobile/wiki/How-to-Set-Up-a-Headless-Bisq2-Trusted-Node#advanced-running-multiple-nodes) section in the headless setup guide.
+> **Important — Access scope:** Once your device is paired, it has control over all profiles on that node instance **except the first profile** (which cannot be deleted). If someone wants to serve multiple friends/family members, the recommended approach is to run **separate node instances** with different data folders. See the [Running Multiple Nodes](https://github.com/bisq-network/bisq-mobile/wiki/How-to-Set-Up-a-Headless-Bisq2-Trusted-Node#advanced-running-multiple-nodes) section in the headless setup guide.
 
 > **Security note:** The pairing QR code / token expires after **5 minutes** and is **single-use**. If it expires or has already been used, the node operator will need to provide a fresh one.
 
@@ -186,7 +184,6 @@ The pairing QR code is the **single trust anchor** for the entire connection. It
 | **WebSocket URL** | So the app knows where to connect |
 | **One-time pairing code** | Expires in 5 minutes, single-use, prevents replay attacks |
 | **TLS certificate fingerprint** (if LAN+TLS) | Pins the exact certificate, preventing man-in-the-middle attacks even with self-signed certs |
-| **Tor client auth secret** (if enabled) | Restricts your onion service to authorized devices only |
 
 After pairing, the app uses session-based authentication (client ID + session ID) for all subsequent requests. No passwords are stored or transmitted.
 
