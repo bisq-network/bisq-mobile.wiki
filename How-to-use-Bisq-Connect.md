@@ -20,10 +20,9 @@ If you used Bisq Connect v0.1.x, here's what changed:
 
 | | v0.1.x | v0.2.x |
 |---|---|---|
-| **Pairing method** | Manual URL + password | Pairing token and Bisq2 Desktop QR Code scan (available next `2.1.10` release) |
+| **Pairing method** | Manual URL + password | Pairing token and Bisq2 Desktop QR Code scan (available with `2.1.10` release) |
 | **Authentication** | Password-based | Session tokens (client ID + session ID) |
-| **LAN security** | None (plaintext) | TLS with certificate pinning (optional) |
-| **Tor security** | Basic onion service | Optional Tor v3 client auth |
+| **LAN security** | None (plaintext) | TLS with certificate pinning |
 | **Profile setup** | Manual on mobile | Automatic — fetched from trusted node |
 | **Trusted Node package** | Standalone download | Build from Bisq2 source (headless) or use Bisq2 Desktop |
 
@@ -34,7 +33,7 @@ If you used Bisq Connect v0.1.x, here's what changed:
 
 ## Ways to Connect
 
-There are two main paths to get started with Bisq Connect: **connect to your own node** or **connect to a node run by someone you trust**. Both require scanning a QR code or entering a pairing token on your mobile device.
+There are two main paths to get started with Bisq Connect: **connect to your own node** or **connect to a node run by someone you trust** (e.g. friend or family member). Both require scanning a QR code or entering a pairing token on your mobile device.
 
 ### Option 1: Connect to Your Own Node (Recommended)
 
@@ -42,7 +41,7 @@ Running your own node gives you full privacy and control. Your keys, and reputat
 
 #### A) Pair with Bisq2 Desktop
 
-> **Important:** Desktop-to-mobile pairing is currently being finalised and will be fully available in the next Bisq2 Desktop release. Current version `2.1.19` was scheduled to go out before we could finish mobile Connect release. The instructions below describe the intended flow — check our Bisq2 [release notes](https://github.com/bisq-network/bisq2/releases) for news on next version `2.1.10` which will include the necessary changes for Desktop Pairing to work.
+> **Important:** The instructions below describe the flow with [Bisq2 v2.1.10](https://github.com/bisq-network/bisq2/releases/latest).
 
 This is the easiest way to connect to your own node. If you already use Bisq2 Desktop on your computer:
 
