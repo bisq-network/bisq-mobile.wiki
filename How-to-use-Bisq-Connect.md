@@ -202,18 +202,24 @@ The `tlsKeyStorePassword` in the configuration file is the password for the TLS 
 | **Speed** | Fast | Slower (Tor routing) |
 | **Privacy** | Good (encrypted on local network) | Maximum (anonymous, no IP exposure) |
 | **Works from anywhere** | No — same WiFi only | Yes |
-| **Setup complexity** | Low | Low |
 | **Best for** | Home use, fast trading | Remote access, maximum privacy |
 
 ### Where are my keys?
 
-Your keys, and reputation **stay on your trusted node**, not on the phone. The mobile app is a thin client that sends commands to the node. If you lose your phone, your funds and identity are safe on the node.
+Your keys, and reputation **stay on your trusted node**, not on the phone. The mobile app is a thin client that sends commands to the node. If you lose your phone, your identity and reputation are safe on the node.
 
 ---
 
-## Looking Ahead
+## Limitations
 
-Bisq Connect currently supports **Bisq Easy** — a reputation-based trade protocol with no escrow or security deposits. The Bisq project is actively developing the **MuSig trade protocol**, which will bring trustless multisig-based trades to Bisq2 Desktop and Bisq Connect. Once available, this will offer an additional trading option with stronger on-chain security guarantees alongside Bisq Easy.
+### No admin user profile
+
+The node operator cannot create a separate admin profile that is independent of the Bisq Connect app. If you plan to offer your node as a trusted node to someone else, it is recommended not to use your own user profile.
+
+### Bidirectional sync
+
+The primary use case is controlling your node via Bisq Connect. If you also use the desktop app while connected, actions should sync to the mobile app. However, this setup is not yet thoroughly tested, so some inconsistencies may occur.
+
 
 ---
 
