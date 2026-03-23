@@ -6,7 +6,7 @@ You might want to use Bisq Connect because:
 
 1. **Cross-platform**: works on both iOS and Android (Bisq Easy is Android-only).
 1. **Lower device requirements**: Connect targets older devices (e.g., Android 7.0 / SDK 24+) vs Bisq Easy's higher baseline (e.g., SDK 31+).
-1. **Privacy and control**: you connect to your own trusted Bisq2 node; keys, wallet, and reputation stay on your node, not on the phone.
+1. **Privacy and control**: you connect to your own trusted Bisq2 node; keys stay on your node, not on the phone.
 1. **Even safer on mobile**: your profile backup is already on a computer that is not your phone.
 1. **Lighter and faster**: the node does the heavy work; the app is a thin client with lower CPU, battery, and data usage.
 1. **Tor by default**: end-to-end over Tor to your node; remote access without exposing ports.
