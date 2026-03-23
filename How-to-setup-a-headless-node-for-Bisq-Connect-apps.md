@@ -9,7 +9,7 @@ This guide walks you through setting up a headless Bisq2 Trusted Node — a back
 ## What You Need
 
 - A computer or server (Linux, macOS, or Windows)
-- **Java 22** installed ([Download here](https://www.azul.com/downloads/?version=java-22&show-old-builds=true#zulu))
+- **Java 21** installed ([Download here](https://www.azul.com/downloads/?version=java-22&show-old-builds=true#zulu))
 - **Git** installed
 - Familiarity with the terminal / command line
 
@@ -24,8 +24,6 @@ This guide walks you through setting up a headless Bisq2 Trusted Node — a back
 ```bash
 git clone https://github.com/bisq-network/bisq2.git
 cd bisq2
-git submodule init
-git submodule update
 ```
 
 ### Build
