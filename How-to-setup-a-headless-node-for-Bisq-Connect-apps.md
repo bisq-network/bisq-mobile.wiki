@@ -30,10 +30,6 @@ cd bisq2
 
 Each Bisq Connect release is prepared to work against a specific version of Bisq2. Before building, you need to switch to the branch prepared for Bisq Connect.
 
-#### Recommended: Bisq2 v2.1.10 (use `api-app`)
-
-Bisq Connect 0.2.2 is optimized for Bisq2 v2.1.10. This version uses the newer `api-app` module (which replaces the older `http-api-app`).
-
 ```bash
 git checkout for-mobile-based-on-2.1.10
 ./gradlew apps:api-app:clean apps:api-app:installDist
@@ -43,22 +39,6 @@ The build output will be at:
 ```
 apps/api-app/build/install/api-app/
 ```
-
-#### Alternative: Bisq2 v2.1.8 (use `http-api-app`)
-
-Bisq Connect is also compatible with Bisq2 v2.1.8, however some bugs that have been fixed in v2.1.10 will still be present. If you prefer to use v2.1.8, note that the module is called `http-api-app` (the older name):
-
-```bash
-git checkout for-mobile-based-on-2.1.8
-./gradlew apps:http-api-app:clean apps:http-api-app:installDist
-```
-
-The build output will be at:
-```
-apps/http-api-app/build/install/http-api-app/
-```
-
-> **Note:** If using v2.1.8, replace all references to `api-app` in the rest of this guide with `http-api-app`.
 
 ---
 
@@ -76,17 +56,16 @@ Before configuring, decide how your mobile device will connect. There are severa
 | **C4** | On | On | On | Yes | Full clearnet security: HTTPS + sessions + auth. **Recommended for LAN.** |
 | **C5** | On | On (no expiry) | On | Yes | Same as C4 but sessions never expire (TTL=-1). Convenient for always-on setups. |
 
-> **Why are C1 and C2 emulator-only?** Real mobile devices on your WiFi cannot reach `localhost` — the node must bind to all network interfaces (`0.0.0.0`). When bound this way, session tokens travel over your local network in cleartext, so TLS is enforced. On an emulator, the app runs on the same machine as the node, so `localhost` works and TLS is optional.
+> **Why is TLS mandatory for LAN?** Real mobile devices on your WiFi cannot reach `localhost` — the node must bind to a LAN IP. When bound this way, pairing tokens and session credentials travel over your local network, so TLS is required to prevent cleartext interception. C1 and C2 (no TLS) only work on emulators running on the same machine as the node, where `localhost` is reachable.
 
 ### Tor Scenarios (remote access / maximum privacy)
 
-| ID | TLS | Sessions | Auth | Tor Client Auth | Description |
-|---|---|---|---|---|---|
-| **T1** | Off | Off | Off | Off | Plain Tor onion service, no extra security. Tor encryption only. |
-| **T2** | Off | On | On | Off | Tor + session tokens + auth headers. |
-| **T3** | Off | Off | Off | On | Tor + client auth secret (embedded in QR / pairing token). Only authorized devices can reach the onion service. |
-| **T4** | Off | On | On | On | Tor + sessions + auth + client auth. **Recommended for production.** |
-| <del>**T5**</del> | <del>On</del> | <del>On</del> | <del>On</del> | <del>On</del> | Full lockdown: TLS over Tor + everything else. **Not yet implemented.** |
+| ID | TLS | Sessions | Auth | Description |
+|---|---|---|---|---|
+| **T1** | Off | Off | Off | Plain Tor onion service, no extra security. Tor encryption only. |
+| **T2** | Off | On | On | Tor + session tokens + auth headers. **Recommended for Tor.** |
+
+> **Note:** Tor v3 client authentication and TLS over Tor are not yet implemented. These features may be added in a future release.
 
 ### Quick Comparison
 
@@ -95,12 +74,10 @@ Before configuring, decide how your mobile device will connect. There are severa
 | **C1–C2** | Fast | None | No | Emulator only | Development / testing |
 | **C3** | Fast | Good | No | Yes (Android + iOS) | Quick LAN setup |
 | **C4–C5** | Fast | Good | No | Yes (Android + iOS) | **Daily home use** |
-| **T1–T2** | Slower | High | Yes | Yes (Android + iOS) | Basic remote access |
-| **T3** | Slower | Very High | Yes | Yes (Android + iOS) | Restricted remote access |
-| **T4** | Slower | Maximum | Yes | Yes (Android + iOS) | **Recommended setup** |
-| **T5** | Slower | Maximum | Yes | Not yet available | Future |
+| **T1** | Slower | High | Yes | Yes (Android + iOS) | Basic remote access |
+| **T2** | Slower | High | Yes | Yes (Android + iOS) | **Recommended for Tor** |
 
-> **Our recommendation:** Use **C4** (LAN + TLS + sessions) for home use and **T4** (Tor + sessions + client auth) for remote / production / everywhere use. Both provide strong security with good usability.
+> **Our recommendation:** Use **C4** (LAN + TLS + sessions) for home use and **T2** (Tor + sessions + auth) for remote access. Both provide strong security with good usability.
 
 ---
 
@@ -111,67 +88,93 @@ The configuration file is located at:
 bisq2/apps/api-app/src/main/resources/api_app.conf
 ```
 
-> **v2.1.8 users:** The config file is at `bisq2/apps/http-api-app/src/main/resources/http_api_app.conf` instead.
+Edit the `application.api` section based on your chosen mode. Below are the three main profiles:
 
-Edit the `websocket` section based on your chosen mode. Below are the three main profiles:
+### Profile A: Quick Start (Emulator only, no TLS)
 
-### Profile A: Quick Start (LAN, no TLS)
-
-The fastest way to test. Only use on a trusted home network.
+The fastest way to test locally with an emulator. **Not suitable for real devices on LAN** — use Profile B instead.
 
 ```hocon
-websocket = {
-    enabled = true
-    includeRestApi = true
-    server = {
-        protocol = "http://"
-        host = "localhost"
-        port = 8090
-    }
-    localhostOnly = false          # Allow LAN devices to connect
-    publishOnionService = false    # No Tor
-    tlsRequired = false            # No encryption
-    supportedAuth = [""]
-    password = ""                  # TLS keystore password — leave empty when TLS is off
-}
+application {
+    api {
+        accessTransportType = "CLEAR"
 
-pairing = {
-    enabled = true
-    writePairingQrCodeToDisk = true
+        pairing {
+            ttlInSeconds = 3600
+            writePairingQrCodeToDisk = true
+        }
+
+        server {
+            websocketEnabled = true
+
+            bind {
+                host = "127.0.0.1"
+                port = 8090
+            }
+
+            tls {
+                required = false
+            }
+
+            security {
+                supportSessionHandling = false
+                authorizationRequired = false
+            }
+        }
+    }
 }
 ```
 
-> **Warning:** Without TLS, session tokens are sent in cleartext over your local network. Only use this on a private, trusted WiFi network for testing purposes.
+> **Warning:** Without TLS, pairing tokens and session credentials are sent in cleartext. This only works with emulators on the same machine (localhost). For real devices, TLS is mandatory — see Profile B.
 
 ### Profile B: LAN + TLS (Recommended for home use)
 
 Encrypted connections with certificate pinning. Your mobile app will verify the server's identity via a SHA-256 fingerprint embedded in the QR code.
 
 ```hocon
-websocket = {
-    enabled = true
-    includeRestApi = true
-    server = {
-        protocol = "http://"       # Auto-upgraded to https:// when TLS is enabled
-        host = "localhost"         # LAN IP is auto-detected; set manually if detection fails
-        port = 8090
-    }
-    localhostOnly = false          # Allow LAN devices to connect
-    publishOnionService = false    # No Tor
-    tlsRequired = true             # Enable TLS
-    tlsKeyStorePassword = "changeme_min8chars"    # TLS certificate keystore password (min 8 chars, clearnet only — not needed for Tor)
-    tlsKeyStoreSan = ["127.0.0.1", "localhost", "192.168.1.100"]  # Add your LAN IP here!
-    supportedAuth = [""]
-    password = ""                  # TLS keystore password — leave empty when TLS is off
-}
+application {
+    api {
+        accessTransportType = "CLEAR"
 
-pairing = {
-    enabled = true
-    writePairingQrCodeToDisk = true
+        pairing {
+            ttlInSeconds = 3600
+            writePairingQrCodeToDisk = true
+        }
+
+        server {
+            websocketEnabled = true
+
+            bind {
+                host = "192.168.1.100"     # Your LAN IP — see instructions below
+                port = 8090
+            }
+
+            tls {
+                required = true
+
+                keystore {
+                    password = "changeme_min8chars"    # Min 8 chars
+                }
+
+                certificate {
+                    san = ["127.0.0.1", "192.168.1.100"]    # Add your LAN IP here!
+                }
+            }
+
+            security {
+                supportSessionHandling = true
+                authorizationRequired = true
+
+                session {
+                    ttlInMinutes = 60    # Set to -1 to disable session expiry
+                }
+            }
+        }
+    }
 }
 ```
 
-**Important:** Add your computer's LAN IP address to the `tlsKeyStoreSan` list. The self-signed certificate will include these addresses as Subject Alternative Names, and the mobile app verifies the connection against them.
+**Important:** Set `bind.host` to your computer's LAN IP address and add it to the `tls.certificate.san` list. The self-signed certificate will include these addresses as Subject Alternative Names, and the mobile app verifies the connection against them.
 
 To find your LAN IP:
 
@@ -196,24 +199,41 @@ ipconfig
 Maximum privacy. Your node publishes a Tor onion service and the mobile app connects through Tor automatically.
 
 ```hocon
-websocket = {
-    enabled = true
-    includeRestApi = true
-    server = {
-        protocol = "http://"
-        host = "localhost"
-        port = 8090
-    }
-    localhostOnly = false
-    publishOnionService = true     # Publish a Tor hidden service
-    tlsRequired = false            # Not needed over Tor (already encrypted)
-    supportedAuth = [""]
-    password = ""                  # TLS keystore password — not needed for Tor
-}
+application {
+    api {
+        accessTransportType = "TOR"
 
-pairing = {
-    enabled = true
-    writePairingQrCodeToDisk = true
+        pairing {
+            ttlInSeconds = 3600
+            writePairingQrCodeToDisk = true
+        }
+
+        server {
+            websocketEnabled = true
+
+            bind {
+                host = "127.0.0.1"     # Keep localhost — Tor onion service forwards to loopback
+                port = 8090
+            }
+
+            tor {
+                onionServicePort = 80
+            }
+
+            tls {
+                required = false       # Not needed over Tor (already encrypted)
+            }
+
+            security {
+                supportSessionHandling = true
+                authorizationRequired = true
+
+                session {
+                    ttlInMinutes = 60
+                }
+            }
+        }
+    }
 }
 ```
 
@@ -221,8 +241,6 @@ The node will automatically:
 1. Bootstrap Tor (2–5 minutes on first run)
 2. Generate a `.onion` address
 3. Embed the onion address in the pairing QR code / pairing token
-
-> **Advanced:** For even stronger security, you can enable **Tor v3 client authentication**. This restricts your onion service so that only devices with the auth secret (embedded in the QR code) can connect. This is configured on the Tor level and is beyond the scope of this basic guide.
 
 ---
 
@@ -244,8 +262,6 @@ JAVA_OPTS="-Dapplication.appName=bisq2_http_prod \
     -Dapplication.network.supportedTransportTypes.0=CLEAR" \
     apps/api-app/build/install/api-app/bin/api-app
 ```
-
-> **v2.1.8 users:** Replace `api-app` with `http-api-app` in the paths above (e.g. `apps/http-api-app/build/install/http-api-app/bin/http-api-app`).
 
 **What happens next:**
 1. The node starts up and joins the Bisq Easy p2p network
@@ -299,7 +315,7 @@ This file contains a Base64-encoded string. You can:
 ### "Port 8090 already in use"
 
 - Another program is using port 8090
-- Edit `api_app.conf` (or `http_api_app.conf` for v2.1.8) and change `port = 8090` to another port (e.g. `8091`)
+- Edit `api_app.conf` and change `port = 8090` to another port (e.g. `8091`)
 - Rebuild and restart your trusted node
 - Generate a new QR code (the port is embedded in it)
 
@@ -364,4 +380,5 @@ To ensure your Bisq Trusted Node starts automatically when your computer boots:
 - **Linux**: Use `systemd` (systemctl)
 - **macOS**: Use a `launchd` plist
 - **Windows**: Use Task Scheduler
+
 
