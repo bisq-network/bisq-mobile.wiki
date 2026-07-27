@@ -1,8 +1,8 @@
-# Bisq2 Trusted Node
+# Bisq2 Trusted Node (build from source)
 
-This guide walks you through setting up a headless Bisq2 Trusted Node — a background process (no Desktop UI) that your Bisq Connect mobile app connects to for trading on the Bisq Easy network. This is ideal for always-on servers, home setups, or running dedicated nodes for different users.
+> **Most people don't need this page.** Building from source is the **advanced / last-resort** option — for development or platforms without a packaged build. For an always-on node, the easy paths are a one-click **[Umbrel app](https://apps.umbrel.com/app/bisq2-node)**, a **[Docker image](https://github.com/bisq-network/bisq2/tree/main/apps/api-app/docker)** downloadable from [Bisq packages](https://github.com/orgs/bisq-network/packages), or **[Bisq2 Desktop](https://github.com/bisq-network/bisq-mobile/wiki/How-to-use-Bisq-Connect#b-pair-with-bisq2-desktop)** — see all [ways to run your own node](https://github.com/bisq-network/bisq-mobile/wiki/How-to-use-Bisq-Connect#option-1-connect-to-your-own-node-recommended) in the main guide.
 
-> Looking for the simpler Desktop pairing? See: [Bisq Connect Guide — Pair with Bisq2 Desktop](https://github.com/bisq-network/bisq-mobile/wiki/How-to-use-Bisq-Connect#a-pair-with-bisq2-desktop)
+This guide walks you through building and running a **headless** Bisq2 Trusted Node from source — a background process (no Desktop UI) that your Bisq Connect mobile app connects to. Useful for development, or servers/platforms not covered by the packaged options above.
 
 ---
 
@@ -13,7 +13,7 @@ This guide walks you through setting up a headless Bisq2 Trusted Node — a back
 - **Git** installed
 - Familiarity with the terminal / command line
 
-> **Note:** Currently, the trusted node (API app) is distributed as part of the Bisq2 source code and must be built from source. A standalone package is not yet available.
+> **Note:** This page builds the node from source. Prebuilt/packaged options now exist too — see the callout at the top (Umbrel App Store, Docker, or Bisq2 Desktop).
 
 ---
 
