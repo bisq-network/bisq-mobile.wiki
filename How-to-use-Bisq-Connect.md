@@ -14,36 +14,42 @@ You might want to use Bisq Connect because:
 
 ---
 
-## What's New in v0.2.x
-
-If you used Bisq Connect v0.1.x, here's what changed:
-
-| | v0.1.x | v0.2.x |
-|---|---|---|
-| **Pairing method** | Manual URL + password | Pairing token and Bisq2 Desktop QR Code scan (available with `2.1.10` release) |
-| **Authentication** | Password-based | Session tokens (client ID + session ID) |
-| **LAN security** | None (plaintext) | TLS with certificate pinning |
-| **Profile setup** | Manual on mobile | Automatic — fetched from trusted node |
-| **Trusted Node package** | Standalone download | Build from Bisq2 source (headless) or use Bisq2 Desktop |
-
-> **Note:** v0.1.x password-based connections are no longer supported in v0.2.x. You will need to re-pair using a QR code or pairing token.
-> For the legacy v0.1.x guide, see: [How to use Bisq Connect (v0.1.x — Legacy)](https://github.com/bisq-network/bisq-mobile/wiki/How-to-use-Bisq-Connect-(legacy))
-
----
-
 ## Ways to Connect
 
 There are two main paths to get started with Bisq Connect: **connect to your own node** or **connect to a node run by someone you trust** (e.g. friend or family member). Both require scanning a QR code or entering a pairing token on your mobile device.
 
+If you've already have a trusted node setup, skip to [Pair Your Mobile Device](#pair-your-mobile-device) section below
+
 ### Option 1: Connect to Your Own Node (Recommended)
 
-Running your own node gives you full privacy and control. Your keys, and reputation stay on your hardware. There are two ways to run your own trusted node:
+Running your own node gives you full privacy and control — your keys and reputation stay on your hardware. Pick the easiest way to run one that fits you:
 
-#### A) Pair with Bisq2 Desktop
+| # | Where to run it | Best for | How |
+|---|---|---|---|
+| 1 | **Umbrel — App Store** | One-click install with auto-updates — **easiest, recommended** | [A) Umbrel App Store](#a-umbrel-app-store-easiest) |
+| 2 | **Bisq2 Desktop** | You already run Bisq2 on a computer | [B) Bisq2 Desktop](#b-pair-with-bisq2-desktop) |
+| 3 | **Umbrel — community store** | Trying release-candidate node builds early | [C) Umbrel community store](#c-umbrel-community-store-early-builds) |
+| 4 | **Docker** | Self-managed servers / advanced hosts | [D) Docker](#d-docker-self-managed) |
+| 5 | **Build from source** | Development or unsupported platforms — **last resort** | [E) Build from source](#e-build-from-source-last-resort) |
+
+They all produce the same thing: a **pairing QR code** you scan with the app (see [Pair Your Mobile Device](#pair-your-mobile-device)).
+
+#### A) Umbrel App Store (easiest)
+
+If you run an [Umbrel](https://umbrel.com) home server, the Bisq 2 Node is one click away in the official App Store:
+
+1. Open your Umbrel dashboard → **App Store**, and search **"Bisq 2 Node"** (or view it at [apps.umbrel.com/app/bisq2-node](https://apps.umbrel.com/app/bisq2-node)).
+2. Click **Install**. The node starts, bootstraps its own Tor, and publishes its onion address — the first start takes a few minutes.
+3. Open the **Bisq 2 Node** app tile → it shows a status page with the **pairing QR code**.
+4. Scan it with Bisq Connect on your phone (see [Pair Your Mobile Device](#pair-your-mobile-device) below).
+
+Updates arrive automatically through the App Store, like any other Umbrel app.
+
+#### B) Pair with Bisq2 Desktop
 
 > **Important:** The instructions below describe the flow with [Bisq2 v2.1.10](https://github.com/bisq-network/bisq2/releases/latest).
 
-This is the easiest way to connect to your own node. If you already use Bisq2 Desktop on your computer:
+If you already use Bisq2 Desktop on your computer, it can act as your trusted node — no extra install:
 
 <br/>
 <p align="center">
@@ -57,17 +63,29 @@ This is the easiest way to connect to your own node. If you already use Bisq2 De
 4. Scroll down to see the **pairing QR code** displayed on the screen.
 5. Scan it with Bisq Connect on your phone (see [Pair Your Mobile Device](#pair-your-mobile-device) below)
 
-#### B) Run Your Own Headless Trusted Node
+#### C) Umbrel community store (early builds)
 
-For power users and always-on setups (e.g., a home server or VPS), you can run the Bisq2 HTTP API app as a headless trusted node. This gives you a dedicated node without the Desktop UI, ideal for:
+Want release-candidate node builds before they reach the official App Store? Add the Bisq community App Store to Umbrel:
 
-- Servers or Raspberry Pi-style devices
-- Always-on setup
-- Running separate node instances for different users
+1. Umbrel dashboard → **App Store** → the **⋯** menu (top-right) → **Community App Stores**.
+2. Add this store URL: `https://github.com/bisq-network/bisq2-umbrel`
+3. Install **Bisq 2 Node** from the newly added store, then pair exactly as in (A).
 
-**This requires building from source, configuring connection modes (Clearnet/Tor, TLS, sessions), and managing the node via the terminal.**
+> The community store is the **pre-release lane** — great for trying the newest builds, but most users should stick with the official App Store (A).
 
-> See the full setup guide: **[How to Set Up a Headless Bisq2 Trusted Node](https://github.com/bisq-network/bisq-mobile/wiki/How-to-setup-a-headless-node-for-Bisq-Connect-apps)**
+#### D) Docker (self-managed)
+
+For always-on servers or advanced hosts, run the node straight from the public image `ghcr.io/bisq-network/bisq2-api` (it bundles its own Tor and writes the pairing QR/token to its data volume):
+
+> Full instructions — docker-compose, environment variables, data volume, and where to find the pairing file: **[Bisq2 API app — Docker guide](https://github.com/bisq-network/bisq2/tree/main/apps/api-app/docker)**
+
+Once it's running, pair the same way as the other options.
+
+#### E) Build from source (last resort)
+
+For development, or platforms without a packaged option, you can build the headless node from the Bisq2 source and run it from the terminal. This is the most involved path — only choose it if none of the above fit.
+
+> Full guide: **[How to Set Up a Headless Bisq2 Trusted Node (from source)](https://github.com/bisq-network/bisq-mobile/wiki/How-to-setup-a-headless-node-for-Bisq-Connect-apps)**
 
 ---
 
@@ -220,6 +238,22 @@ The node operator cannot create a separate admin profile that is independent of 
 
 The primary use case is controlling your node via Bisq Connect. If you also use the desktop app while connected, actions should sync to the mobile app. However, this setup is not yet thoroughly tested, so some inconsistencies may occur.
 
+---
+
+## What's New in v0.2.x+
+
+If you used Bisq Connect v0.1.x, here's what changed:
+
+| | v0.1.x | v0.2.x |
+|---|---|---|
+| **Pairing method** | Manual URL + password | Pairing token and Bisq2 Desktop QR Code scan (available with `2.1.10` release) |
+| **Authentication** | Password-based | Session tokens (client ID + session ID) |
+| **LAN security** | None (plaintext) | TLS with certificate pinning |
+| **Profile setup** | Manual on mobile | Automatic — fetched from trusted node |
+| **Trusted Node package** | Standalone download | One-click Umbrel app, Docker, Bisq2 Desktop, or build from source |
+
+> **Note:** v0.1.x password-based connections are no longer supported in v0.2.x. You will need to re-pair using a QR code or pairing token.
+> For the legacy v0.1.x guide, see: [How to use Bisq Connect (v0.1.x — Legacy)](https://github.com/bisq-network/bisq-mobile/wiki/How-to-use-Bisq-Connect-(legacy))
 
 ---
 
