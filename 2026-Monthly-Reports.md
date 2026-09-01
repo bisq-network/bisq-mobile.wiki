@@ -44,7 +44,7 @@ _Change vs **2026-07**._
 | Bisq Connect — iOS testers | 556 | ▲ +56 |
 | Bisq Connect — new iOS testers (30d) | 106 | — |
 | Bisq Connect — MAU | 213 | ▲ +35 |
-| Bisq Connect — rating | — | — |
+| Bisq Connect — rating | 4.5 | - |
 | Sideload base — Easy (mid) | 146 | ▼ −484 |
 | Sideload base — Connect (mid) | 102 | ▼ −34 |
 | Analytics events (opted-in) | 40,458 | ▲ +7,133 |
@@ -60,7 +60,7 @@ _Change vs **2026-07**._
 
 | App | Audience (active devices) | MAU | DAU | Total installs | New installs (28d) | Rating |
 |---|---|---|---|---|---|---|
-| Bisq Connect (Android) | 477 | 213 | 12.3 | 1,910 | 130 | — |
+| Bisq Connect (Android) | 477 | 213 | 12.3 | 1,910 | 130 | 4.5 |
 | Bisq Easy Node (Android) | 5,415 | 2,480 | 169 | 18,700 | 1,026 | 3.55 |
 
 _**Audience** = active devices (28-day average): devices with the app installed and used in the period — the truest 'how many people use it' number. **MAU** = monthly active users (unique users active in the last 28 days). **DAU** = daily active users (average per day over the period)._
@@ -73,10 +73,11 @@ _Audience (active devices) & new installs are pulled live from the Play Console 
 
 | App | Crash-free | ANR rate | Rating |
 |---|---|---|---|
-| Bisq Connect (Android) | — | — | — |
+| Bisq Connect (Android) | — | — | 4.5 |
 | Bisq Easy Node (Android) | 99.96% | 0.3% | 3.55 |
 
 _Crash-free & ANR are pulled live from the Play Developer Reporting API (28-day user-weighted, as of 2026-08-30). Apps below Play's minimum-user threshold show — (Vitals suppressed)._
+_Connect rating manually added as shown in the rating dashboard, but Google warns data is not conclusive_
 
 ### Sideload (GitHub download stats)
 
