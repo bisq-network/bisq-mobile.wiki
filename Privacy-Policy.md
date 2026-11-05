@@ -1,44 +1,76 @@
-# **Bisq Mobile Privacy Policy**  
+# **Bisq Mobile Privacy Policy**
 
-## **1. Introduction**  
+## **1. Introduction**
 
-Bisq ("we," "our," or "us") is a decentralized autonomous organization (DAO) that develops open-source software to facilitate peer-to-peer transactions without a central authority. This Privacy Policy explains how our mobile applications, including but not limited to the Bisq Node app and Bisq Connect, handle user data.  
+Bisq is free and open-source software for peer-to-peer bitcoin trading, developed by independent contributors and governed by the **Bisq DAO**, a decentralized organization with no central owner. The mobile apps are published on Google Play by **Freesofware LLC** on behalf of the Bisq project.
 
-## **2. Information We Collect**  
+This policy explains how the Bisq mobile apps, **Bisq Connect** (Android and iOS) and the **Bisq node app** (Android), handle your data.
 
-We do **not** collect, store, or process personal data. Our mobile applications are designed to operate in a decentralized manner, meaning:  
+**In short:** the apps don't need an account, an email address or a phone number. Your data stays on your device (and, with Bisq Connect, on the trusted node you pair with). Nothing is collected by the Bisq project unless you turn on an optional feature described below.
 
-- No personal information is required to use the app.  
-- No user accounts, email addresses, or identifiers are stored by us.  
-- No financial or payment data is collected.  
-- No tracking technologies (such as analytics or advertising identifiers) are used.  
+## **2. Data that stays on your device**
 
-The only information processed by the apps is strictly necessary for core functionality, such as connecting to a Bisq node or communicating with the decentralized network. This data remains **on your device** and is never transmitted to Bisq or any centralized server.  
+The apps store what they need to work locally on your device, for example your Bisq profile and identity keys, offers, trades, chats, payment account details you enter, settings and logs. The Bisq project has no copy of this data and no way to access it.
 
-## **3. How Your Data Is Used**  
+## **3. Data shared because of how Bisq works**
 
-Since Bisq mobile apps do not collect personal data, no personal information is processed or shared. Any data required for app functionality (such as network connection details) remains entirely on your device.  
+Bisq is a peer-to-peer network, so some data has to leave your device for the apps to work:
 
-## **4. Third-Party Services**  
+- **Your trusted node (Bisq Connect).** Bisq Connect is a remote control for a Bisq 2 node you trust. That node holds your Bisq profile, offers, trades and chats, and **whoever operates it can see that data**. The app connects to it over Tor or your local network. Only pair with a node you control or whose operator you fully trust.
+- **The Bisq network.** Your public profile (nickname, avatar, reputation) and your offers are visible to other users. Network traffic goes over Tor.
+- **Your trading peer.** During a trade, the details needed to complete it, such as your payment account details and the bitcoin address or Lightning invoice, are shared with your trading peer.
+- **Mediators and arbitrators.** If a dispute is opened, trade details and chats can be shared with the mediators, arbitrators or refund agents handling it. Reports you send to moderators include the reported message.
+- **Market data.** The apps download market prices and similar public data from Bisq network infrastructure.
 
-Our apps do not integrate with third-party tracking services, analytics providers, or advertising networks. However, depending on your configuration, certain actions (such as connecting to a remote Bisq node) may involve external services beyond our control.  
+## **4. Optional features**
 
-## **5. Data Security and User Control**  
+These are **off by default**. Nothing described here happens unless you turn it on, and you can turn it off at any time in Settings.
 
-Because our apps do not collect or store user data, security is primarily in the hands of the user. We encourage best practices, such as:  
+### **Anonymous analytics**
 
-- Keeping your device secure  
-- Using trusted network connections  
-- Regularly updating the app for the latest security improvements  
+If you opt in, the app sends which top-level screens you open and redacted crash reports to a server self-hosted by Bisq Mobile maintainers, **over Tor only**. No trade data, addresses, balances, chats, identifiers or IP addresses are collected, no third party receives the data, and it is deleted after 90 days. Full details: [Help improve Bisq Mobile: opt-in analytics](https://github.com/bisq-network/bisq-mobile/wiki/Help-improve-Bisq-Mobile:-opt%E2%80%90in-analytics).
 
-## **6. Changes to This Privacy Policy**  
+### **Relayed push notifications (Bisq Connect)**
 
-Since Bisq is a decentralized, open-source project, this Privacy Policy may be updated to reflect improvements in our applications. Any changes will be published at: **[Insert Link to GH Wiki or Website]**  
+By default, Bisq Connect shows notifications only while the app is running, with no third party involved. If you turn on relayed push notifications, your trusted node sends encrypted notifications through a Bisq-operated relay ([source code](https://github.com/bisq-network/bisq-relay)) and **Google's** (Android) or **Apple's** (iOS) push service.
 
-## **7. Contact Us**  
+- **Shared with Google or Apple:** your device's notification token, on Android a Firebase Installation ID, the encrypted notification payloads, and delivery metadata (timestamps, payload size and your IP address).
+- **Seen by the Bisq relay:** your notification token, the encrypted payloads and delivery timestamps.
+- **Not visible to Google, Apple or the relay:** the notification content, your trade details or amounts, your trading peer's identity and your payment information. Content is end-to-end encrypted between your trusted node and your device.
 
-If you have any questions, you can reach the Bisq community at:  
+Turning the feature off revokes the token and tells your trusted node to forget your device. Full details: [Push notifications on Android](https://github.com/bisq-network/bisq-mobile/wiki/Push-Notifications-Android).
 
-📧 **[Bisq Support](https://bisq.wiki/User_support)**  
-🌐 **[Bisq Website](https://bisq.network)**  
-🌐 **[Bisq Wiki](https://bisq.wiki)** 
+### **Sharing error reports**
+
+When an error happens, you can choose to copy or share the error details and logs, for example to send them to support. This only happens when you do it yourself. Network addresses, profile and trade identifiers are replaced with placeholders before the shared copy leaves your device.
+
+## **5. What we never do**
+
+- No ads, advertising identifiers or third-party tracking.
+- Firebase Analytics, Crashlytics and Performance Monitoring are disabled in the apps.
+- No selling or renting of data.
+
+## **6. Third-party services**
+
+Installing the apps from an app store (Google Play, App Store / TestFlight, AltStore PAL) involves that store, under its own privacy policy. The Tor network and, if you turn them on, Google's or Apple's push services also process data as described above, under their own policies.
+
+## **7. Security and your control**
+
+You are in control of your data:
+
+- Keep your device secure and the apps up to date.
+- With Bisq Connect, keep your trusted node secure: it holds your Bisq data.
+- To delete your data, see the [Data Deletion Policy](https://github.com/bisq-network/bisq-mobile/wiki/Data-Policy). Uninstalling the app deletes everything stored on the device. Data on a trusted node has to be deleted on that node.
+
+## **8. Changes to this privacy policy**
+
+This policy may be updated as the apps change. The current version is always published at [github.com/bisq-network/bisq-mobile/wiki/Privacy-Policy](https://github.com/bisq-network/bisq-mobile/wiki/Privacy-Policy), and its revision history is public.
+
+## **9. Contact us**
+
+If you have any questions, you can reach the Bisq community at:
+
+- 💬 **[Bisq Support](https://bisq.wiki/User_support)**
+- 🐞 **[Report an issue on GitHub](https://github.com/bisq-network/bisq-mobile/issues)**
+- 🌐 **[Bisq Website](https://bisq.network)**
+- 🌐 **[Bisq Wiki](https://bisq.wiki)**
