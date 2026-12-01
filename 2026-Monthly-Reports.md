@@ -5,6 +5,337 @@ _Second report (August) has 12 days overlap with the first one. From there onwar
 
 ---
 
+## November 2026
+
+_Generated 2026-12-01 · window: calendar month 2026-11, UTC — Play metrics are a 28-day average. Sources: **Play / TestFlight** (real audience), **GitHub** (sideload), **self-hosted analytics** (engagement, opt-in only)._
+
+### Audience at a glance
+
+- **Bisq Easy (node app):** ~6,370 active devices (Android only), the larger audience — plus an estimated sideload base on top (see below).
+- **Bisq Connect:** ~1,424 across platforms (~608 Android active devices + ~816 iOS TestFlight testers), plus Android sideload.
+- Channels are not deduplicable, so these are per-app pictures, not one global total. Store numbers are real device counts; sideload and analytics are floors.
+- **iOS is ~57% of the Connect audience despite no App Store presence** (TestFlight + AltStore only) — validation of the sideload-first iOS strategy.
+
+```
+Audience by app (active devices / TestFlight testers)
+
+Bisq Easy (node)  ██████████████████████████████████  6,370 (82%)
+Bisq Connect      ████████  1,424 (18%)
+```
+
+```
+Bisq Connect by platform
+
+Android (Play active devices)  █████████████████████████  608 (43%)
+iOS (TestFlight testers)       ██████████████████████████████████  816 (57%)
+```
+
+### Month over month
+
+_Change vs **2026-10**._
+
+| Metric | This month | vs last month |
+|---|---|---|
+| Bisq Easy — active devices | 6,370 | ▲ +230 |
+| Bisq Easy — MAU | 2,670 | ▼ −210 |
+| Bisq Easy — DAU | 180 | ▲ +12 |
+| Bisq Easy — rating | 3.64 | ▲ +0.09 |
+| Bisq Easy — new installs (28d) | 1,416 | ▲ +197 |
+| Bisq Easy — uninstalls (28d) | 1,107 | ▲ +96 |
+| Bisq Connect — audience (all platforms) | 1,424 | ▲ +89 |
+| Bisq Connect — Android active devices | 608 | ▲ +8 |
+| Bisq Connect — iOS testers | 816 | ▲ +81 |
+| Bisq Connect — new iOS testers (30d) | 90 | ▲ +16 |
+| Bisq Connect — MAU | 249 | ▼ −26 |
+| Bisq Connect — rating | — | — |
+| Sideload base — Easy (mid) | 260 | ▲ +111 |
+| Sideload base — Connect (mid) | 89 | ▲ +4 |
+| Analytics events (opted-in) | 41,791 | ▲ +4,638 |
+| New opt-ins | 604 | ▲ +101 |
+| App launches (opted-in) | 3,154 | ▲ +278 |
+| Offerbook opens | 2,094 | ▲ +176 |
+| Take-offer reviews | 552 | ▲ +144 |
+| Trades started (taker) | 254 | ▲ +5 |
+| Trades started as maker (once per trade) | — | — |
+| Trades completed as taker (once per trade) | — | — |
+| Trades completed as maker (once per trade) | — | — |
+| Trades completed (older versions, per session) | 88 | ▼ −5 |
+| Trade interrupts (cancelled + rejected) | 105 | ▲ +15 |
+| Offers published | 0 | — |
+| Offer publish failures | 0 | — |
+| Trades out of sync (once per trade) | — | — |
+| Out-of-sync detections (older versions, per session) | 382 | ▼ −41 |
+| Community hub opens | 1,565 | ▲ +277 |
+
+> ⚠️ Bisq Easy 1.0.0 (November 26) and Bisq Connect 1.0.0 (November 27) were released. Only the last days of the month ran on 1.0.0, so this report shows little of its effect yet; trades started per 100 app launches on Bisq Easy 1.0.0 (7.8) are in line with 0.17.0 (7.9).
+
+> ⚠️ Payout address confirmed after start fell from 75% to 24%, but this is a reporting gap, not buyers dropping off. On Bisq Easy 0.17.0 and 1.0.0 the payout-address step stopped reporting its outcome (0.17.0: 2 outcomes for 113 trades started; 0.16.0: 86 for 98), while buyers still reach the fiat payment step as before (204 times on 0.17.0). The cause is being investigated; until it is fixed, the 24% does not describe how many buyers send an address.
+
+> ⚠️ No failed payout-address steps were reported in November (October: 13, 7 of them the wrong-amount rejection fixed in #2014). Because of the reporting gap above, this does not yet confirm the fix on Bisq Easy 0.17.0 and later.
+
+> ⚠️ Trades started stayed flat (249 → 254). Started per 100 app launches by week: 12.0, 7.5, 7.8, 5.6. The last full week includes the 1.0.0 releases, when app launches after updating might inflate the denominator; not confirmed.
+
+> ⚠️ Out-of-sync detections fell from 423 to 382. They are still counted on every app restart; the once-per-trade count arrives with the next release.
+
+> ⚠️ The four analytics additions proposed after the September report (out-of-sync once per trade, trade role, offer published, payout-address step outcome) were merged at the end of November, after the 1.0.0 builds. They ship with the next release, which is why the once-per-trade, maker and offers-published rows are still empty.
+
+> ⚠️ No crash symbols have been uploaded yet for 1.0.0 (Bisq Easy Android, Bisq Connect Android and iOS), so crash reports from 1.0.0 cannot be decoded until they are.
+
+> ⚠️ Bisq Connect MAU fell from 275 to 249, with a sharp step around November 17 in the 28-day figure; this might be a group of users active about four weeks earlier ageing out, not confirmed. Bisq Easy MAU fell by 210 while its active devices rose by 230 and DAU by 12.
+
+> ⚠️ Sideload: anode_1.0.0 was the repository's latest release for only 21 hours but has 371 APK downloads, and anode_0.17.0 got 469 over 18.7 days. This does not fit October's idea that most downloads come from automated followers of the single latest release; the counts might reflect people more than we assumed. Not confirmed.
+
+> ⚠️ TestFlight in the last 30 days: 97 invite views, 90 accepted, 3 did not meet the criteria; testers grew from 735 to 816.
+
+> ⚠️ One fatal crash was reported on iOS (Bisq Connect 0.12.1, a dependency setup error at startup); none on 1.0.0 so far.
+
+### Reach & audience
+
+#### App stores
+
+| App | Audience (active devices) | MAU | DAU | Total installs | New installs (28d) | Uninstalls (28d) | Rating |
+|---|---|---|---|---|---|---|---|
+| Bisq Connect (Android) | 608 | 249 | 9.71 | 2,580 | 165 | 149 | 4.5 |
+| Bisq Easy Node (Android) | 6,370 | 2,670 | 180 | 23,700 | 1,416 | 1,107 | 3.64 |
+
+Churn — uninstalls per 100 new installs: Bisq Easy 78, Bisq Connect (Android) 90. Growth is net of this turnover, so retention matters as much as acquisition.
+
+_**Audience** = active devices (28-day average): devices with the app installed and used in the period — the truest 'how many people use it' number. **MAU** = monthly active users (unique users active in the last 28 days). **DAU** = daily active users (average per day over the period)._
+
+_New installs and uninstalls are daily averages × 28 from the Play Console statistics export for 2026-11; audience comes from the same export unless it was entered by hand from the dashboard. The export lags: it currently covers 26 of 30 days (to 2026-11-26), so these are estimates from that part of the month. MAU/DAU, total installs and rating stay manual — Play exposes no API for those._
+
+**Bisq Connect (iOS):** TestFlight testers 816 (90 new in the window), AltStore PAL installs — _(iOS active-user metrics aren't exposed like Play's; testers is the closest proxy)._
+
+TestFlight public link, last 30 days: 97 invite views, 90 accepted, 3 did not meet the criteria.
+
+#### Stability (Play-measured, all installs)
+
+| App | Crash-free | ANR rate | Rating |
+|---|---|---|---|
+| Bisq Connect (Android) | — | — | 4.5 |
+| Bisq Easy Node (Android) | 99.96% | 0.0% | 3.64 |
+
+_Crash-free & ANR are pulled live from the Play Developer Reporting API (28-day user-weighted, as of 2026-11-29). Apps below Play's minimum-user threshold show — (Vitals suppressed)._
+
+#### Sideload (GitHub download stats)
+
+_Active base ≈ a release's per-week APK pull while it is the latest, bot-discounted. Same base re-downloads each release; cumulative ≠ unique. iOS not measurable (AltStore mirrors the IPA)._
+
+| App | Latest | Latest /week | Active sideload base | Downloads since last report (29d) | All-time APK dl |
+|---|---|---|---|---|---|
+| Bisq Easy Node (Android) | anode_1.0.0 | 371 | ~223–297 | 1,423 | 22,587 |
+| Bisq Connect (Android) | connect_1.0.0 | 128 | ~77–102 | 289 | 10,429 |
+
+| Release this month | Published | Time as the repository's latest release | APK downloads |
+|---|---|---|---|
+| anode_0.17.0 | 2026-11-06 | 18.7 days | 469 |
+| anode_1.0.0 | 2026-11-26 | 21h | 371 |
+| connect_1.0.0 | 2026-11-27 | 4.3 days | 128 |
+
+_Automated update followers poll the repository's single "latest release", which any app's next release replaces. If downloads track this window more than the release's lifetime, much of the download count is automation, not people._
+
+### Engagement & product health
+
+_From the app's own privacy-preserving analytics — **opt-in only** (off by default) and with no per-device identity, so these are engagement floors, not user counts._
+
+Total analytics events (month): **41,791** across opted-in installs.
+
+| App | Events | Errors | New opt-ins | Opt-outs | Dashboard opens |
+|---|---|---|---|---|---|
+| Bisq Easy Node (Android) | 37,065 | 2 | 584 | 13 | 3,156 |
+| Bisq Connect (Android) | 4,082 | 0 | 12 | 1 | 292 |
+| Bisq Connect (iOS) | 644 | 1 | 8 | 0 | 58 |
+
+#### Path to a trade
+
+_Screen counts are views, not visits: a screen is counted again every time it is re-entered (Back, edit), so compare each step against app launches or month over month — not against the step before it._
+
+| Step | Count | Per 100 app launches |
+|---|---|---|
+| Offerbook opened | 2,094 | 66.4 |
+| Take offer — amount | 2,719 | 86.2 |
+| Take offer — payment method | 1,869 | 59.3 |
+| Take offer — payout address (first-time buyers only) | 610 | 19.3 |
+| Take offer — review | 552 | 17.5 |
+| **Trades started** | 254 | 8.1 |
+| Create offer — started | 763 | 24.2 |
+| Create offer — review | 274 | 8.7 |
+| **Offers published — buy** | 0 | 0.0 |
+| **Offers published — sell** | 0 | 0.0 |
+| Offer publish failed | 0 | 0.0 |
+| Own offers withdrawn | 0 | 0.0 |
+
+_No offer publishes or publish failures were recorded this month: either nobody published from a version that reports them, or no such version was in use. The screen rows above still show how far the create-offer path got._
+
+##### Week by week
+
+| Week of | App launches | Take-offer reviews | Trades started | Started per 100 app launches | Completed (once per trade) | Completed (older versions) |
+|---|---|---|---|---|---|---|
+| 2026-10-26 | 86 | 9 | 6 | 7.0 | 0 | 1 |
+| 2026-11-02 | 741 | 168 | 89 | 12.0 | 0 | 23 |
+| 2026-11-09 | 812 | 153 | 61 | 7.5 | 0 | 29 |
+| 2026-11-16 | 592 | 93 | 46 | 7.8 | 0 | 11 |
+| 2026-11-23 | 838 | 113 | 47 | 5.6 | 0 | 21 |
+| 2026-11-30 | 85 | 16 | 5 | 5.9 | 0 | 3 |
+
+_Weeks run Monday–Sunday; the first and last can be partial, which is why the per-100 rate is the column to read._
+
+##### By app version
+
+| App | Version | Share of app's events | Trades started | Started per 100 app launches | Address step: provided / skipped / closed | Payout address confirmed | Out-of-sync |
+|---|---|---|---|---|---|---|---|
+| Bisq Easy Node (Android) | 0.17.0 | 52% | 113 | 7.9 | — | 2 (2%) | 220 |
+| Bisq Easy Node (Android) | 0.16.0 | 18% | 49 | 10.0 | — | 33 (67%) | 53 |
+| Bisq Easy Node (Android) | 1.0.0 | 18% | 30 | 7.8 | — | 0 | 41 |
+| Bisq Easy Node (Android) | 0.13.0 | 7% | 24 | 11.6 | — | 14 (58%) | 24 |
+
+_Only apps with enough trades to split, and versions with at least 5% of that app's events. The address step columns are blank (—) on versions that do not report them. Payout address confirmed is shown against trades started on that version. Out-of-sync counts trades on versions that report it once per trade, and detections per app session on older ones. Versions overlap in time with everything else that changed during the month, and small counts swing widely — treat differences as hints, not results._
+
+#### Trade activity
+
+- **254 trades started** in the window; **0 completed** once per trade on current app versions (0%), plus 88 completions from older versions, counted per session and not added (see below).
+- Of the rest: 29 cancelled (11%), 76 rejected by the counterparty (30%), about 90 still in progress (35%), 0 errored (plus 7 errors from older versions).
+- Non-completion is **mostly people, not the app**: 105 of 254 (41%) were user cancellations or counterparty rejections — read the completion rate primarily as a matching/liquidity signal, though app-caused friction can hide inside those cancels (see reasons below).
+- **Step actions: 0 failed, 1 stalled** (stalled = the tap was accepted but the trade didn't advance within 45s). Completion % also understates the true rate: trades started late in the window haven't finished yet.
+- **88 completions and 7 errors from older app versions are upper bounds:** a finished trade stays in open trades until the user closes it, and those versions report it again on every launch (and, on Bisq Connect, every reconnect) until then. Completion %, "still in progress" and month-over-month changes in completions are therefore approximate.
+- **Payout address confirmed after starting: 62 of 254 trades started (24%)** (last month: 75%) — the first big drop-off after a trade starts.
+- **382 out-of-sync detections from older app versions** — counted once per trade per app session, so one stuck trade is counted again on every restart: read it as how often users face a stuck trade, not as a number of trades. Fades out as users update.
+
+| App | Started (taker) | Started (maker) | Completed | Completed (older versions) | Cancelled | Rejected | Errored | Errored (older versions) | Out of sync (trades) | Out-of-sync detections (older versions) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Bisq Easy Node (Android) | 236 | 0 | 0 | 49 | 23 | 67 | 0 | 7 | 0 | 343 |
+| Bisq Connect (Android) | 10 | 0 | 0 | 34 | 5 | 5 | 0 | 0 | 0 | 39 |
+| Bisq Connect (iOS) | 8 | 0 | 0 | 5 | 1 | 4 | 0 | 0 | 0 | 0 |
+
+_Completed and Errored count once per trade (current app versions); the older-versions columns count per app session and are never added to them._
+
+_Older app versions record a start only for the user who takes an offer, and re-count completions on restart (see above), so an app still on those versions shows more completions than starts. Both effects flatter the overall completion %. Current versions also record maker-side starts._
+
+##### Why trades get interrupted
+
+_From the optional single-tap reason chips on the cancel/reject dialog. Older app versions report no reason — shown as their own row._
+
+_By app: Bisq Easy Node (Android) 90, Bisq Connect (Android) 10, Bisq Connect (iOS) 5 reason-tagged interrupts — **86% comes from Bisq Easy Node (Android)**, so read this table as that app's data this month._
+
+| Reason | Cancelled | Rejected | Total |
+|---|---|---|---|
+| (chips skipped) | 12 | 42 | 54 |
+| peer unresponsive | 6 | 9 | 15 |
+| other | 2 | 11 | 13 |
+| changed mind | 2 | 8 | 10 |
+| payment method issue | 5 | 1 | 6 |
+| too complex | 2 | 2 | 4 |
+| no progress | 0 | 3 | 3 |
+| _no reason data (older app versions)_ | 0 | 0 | 0 |
+
+- Of interrupts on reason-capable versions, **51 of 105 (49%) tapped a reason chip** (the chips are optional).
+- **3 `no progress` interrupt(s)** — the stuck-trade symptom; worth triaging against trade-protocol errors above (and a floor: stuck users who never cancel in-app aren't counted).
+- Cancel timing (time since last witnessed state change): 22 under 1h (human decision), 7 after 1h+ (desync fingerprint), 0 of unknown age (no state change of that trade was witnessed by the app, e.g. it all happened while the app was closed or on a version that didn't keep the clock yet).
+
+<details><summary>Full step breakdown</summary>
+
+| Step | Count |
+|---|---|
+| trade.phase_buyer_1_setup_opened | 1,642 |
+| trade.phase_buyer_2_fiat_opened | 856 |
+| trade.phase_buyer_1_setup_reached | 690 |
+| trade.phase_buyer_3_btc_reached | 452 |
+| trade.phase_buyer_2_fiat_reached | 424 |
+| trade.phase_buyer_3_btc_opened | 398 |
+| trade.out_of_sync_detected | 382 |
+| trade.phase_seller_2_fiat_opened | 283 |
+| trade.taken | 254 |
+| trade.phase_seller_2_fiat_reached | 103 |
+| trade.completed | 88 |
+| trade.phase_seller_1_setup_opened | 84 |
+| trade.phase_seller_1_setup_reached | 83 |
+| trade.fiat_sent_confirmed | 69 |
+| trade.btc_address_confirmed | 62 |
+| trade.phase_buyer_4_complete_opened | 61 |
+| trade.phase_buyer_4_complete_reached | 58 |
+| trade.btc_received_confirmed | 50 |
+| trade.phase_seller_3_btc_opened | 49 |
+| trade.rejected_unspecified | 42 |
+| trade.phase_seller_3_btc_reached | 34 |
+| trade.phase_seller_4_complete_reached | 30 |
+| trade.rejected_other | 11 |
+| trade.cancelled_unspecified_lt_1h | 10 |
+| trade.phase_seller_4_complete_opened | 10 |
+| trade.rejected_peer_unresponsive | 9 |
+| trade.rejected_changed_mind | 8 |
+| trade.errored | 7 |
+| trade.cancelled_peer_unresponsive_lt_1h | 4 |
+| trade.account_data_confirmed | 3 |
+| trade.cancelled_payment_method_issue_lt_1h | 3 |
+| trade.rejected_no_progress | 3 |
+| trade.cancelled_changed_mind_lt_1h | 2 |
+| trade.cancelled_payment_method_issue_1h_24h | 2 |
+| trade.cancelled_peer_unresponsive_1h_24h | 2 |
+| trade.rejected_too_complex | 2 |
+| trade.cancelled_unspecified_1h_24h | 2 |
+| trade.cancelled_too_complex_lt_1h | 2 |
+| trade.rejected_payment_method_issue | 1 |
+| trade.btc_address_stalled | 1 |
+| trade.cancelled_other_1h_24h | 1 |
+| trade.cancelled_other_lt_1h | 1 |
+
+</details>
+
+#### Community & contacts
+
+| App | Hub | Discussions | Private messages | Contacts | Support |
+|---|---|---|---|---|---|
+| Bisq Easy Node (Android) | 1,416 | 1,792 | 667 | 507 | 322 |
+| Bisq Connect (Android) | 131 | 163 | 91 | 51 | 21 |
+| Bisq Connect (iOS) | 18 | 15 | 2 | 6 | 0 |
+
+- The Community hub was opened 1,565 times — 49.6 per 100 app launches (screen views, not people).
+- Contacts: 8 added and 10 removed by hand, 15 detail edits (tag / notes / trust score), 0 failed actions. Contacts the app adds automatically after a trade or chat are deliberately not counted, so removals can include those.
+
+#### Language & notifications
+
+_App language, reported when a user opts in, on app launch and on change — so it is weighted by how often people open the app, not a user count._
+
+| Language | Signals | Share |
+|---|---|---|
+| en | 2,108 | 56% |
+| pt-br | 561 | 15% |
+| fr | 324 | 9% |
+| de | 264 | 7% |
+| es | 213 | 6% |
+| it | 181 | 5% |
+| ru | 58 | 2% |
+| cs | 19 | 1% |
+| other (3) | 30 | 1% |
+
+| App | Push notifications on | Push notifications off |
+|---|---|---|
+| Bisq Connect (Android) | 1 | 12 |
+| Bisq Connect (iOS) | 4 | 3 |
+
+_Push state is reported once when a user opts in to analytics and again on every toggle, so it approximates the split among newly opted-in installs._
+
+#### Errors & crashes (from analytics)
+
+3 error event(s) across opted-in installs this month, 1 of them fatal.
+
+No error or crash events from: Bisq Connect (Android).
+
+<details><summary>Full error/crash breakdown</summary>
+
+| App | Level | Title | Count |
+|---|---|---|---|
+| Bisq Easy Node (Android) | error | ExecutionException: bisq.network.tor.controller.exceptions.HsDescUploadFailedExc | 2 |
+| Bisq Connect (iOS) | fatal | org.koin.core.error.InstanceCreationException: Could not create instance for '[F | 1 |
+
+</details>
+
+---
+_Caveats: the analytics are opt-in (default off) with no per-device identity — a floor, not a total. GitHub counts every asset GET (bots inflate absolutes). Store numbers are the authoritative user counts._
+
+
+---
+
 ## October 2026
 
 _Generated 2026-11-02 · window: calendar month 2026-10, UTC — Play metrics are a 28-day average. Sources: **Play / TestFlight** (real audience), **GitHub** (sideload), **self-hosted analytics** (engagement, opt-in only)._
